@@ -46,7 +46,10 @@ namespace OpenThings
                 throw new ArgumentOutOfRangeException(nameof(manufacturerId));
             }
 
-            ArgumentOutOfRangeException.ThrowIfGreaterThan<uint>(sensorId, 0xFFFFFF);
+            if (sensorId > 0xFFFFFF)
+            {
+                throw new ArgumentOutOfRangeException(nameof(sensorId));
+            }
 
             ManufacturerId = manufacturerId;
             ProductId = productId;
