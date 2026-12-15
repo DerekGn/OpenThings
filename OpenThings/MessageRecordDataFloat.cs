@@ -174,7 +174,7 @@ namespace OpenThings
             double encode = value;
             encode *= Math.Pow(2, GetEncodingBits(recordType));
             encode = Math.Round(encode);
-            uint encoded = (uint)encode;
+            uint encoded = unchecked((uint)(int)encode);
             return encoded;
         }
 
