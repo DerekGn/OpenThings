@@ -48,10 +48,7 @@ namespace OpenThings
         /// <param name="bytes">The bytes to decode</param>
         internal MessageRecordDataInt(List<byte> bytes) : base(RecordType.SignedX0)
         {
-            if (bytes is null)
-            {
-                throw new ArgumentNullException(nameof(bytes));
-            }
+            ArgumentNullException.ThrowIfNull(bytes);
 
             if (bytes.Count == 0)
             {
@@ -105,7 +102,7 @@ namespace OpenThings
             {
                 if (Value == -1)
                 {
-                    result = new List<byte>() { 0xFF };
+                    result = [0xFF];
                 }
                 else
                 {
@@ -117,20 +114,18 @@ namespace OpenThings
 
                     encoded &= GenerateMask((int)(bits / 8));
 
-                    result = BitConverter
+                    result = [.. BitConverter
                         .GetBytes(encoded)
                         .Reverse()
-                        .SkipWhile((v) => v == 0x00)
-                        .ToList();
+                        .SkipWhile((v) => v == 0x00)];
                 }
             }
             else
             {
-                result = BitConverter
+                result = [.. BitConverter
                     .GetBytes(Value)
                     .Reverse()
-                    .SkipWhile((v) => v == 0x00)
-                    .ToList();
+                    .SkipWhile((v) => v == 0x00)];
             }
 
             return result;

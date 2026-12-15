@@ -38,7 +38,7 @@ namespace OpenThings.UnitTests
             var crc16Ccitt = new Crc16Ccitt(89);
 
             // Act
-            var result = crc16Ccitt.ComputeChecksum(new List<byte>() { 0x55, 0x66, 0xAA });
+            var result = crc16Ccitt.ComputeChecksum([0x55, 0x66, 0xAA]);
 
             // Assert
             Assert.Equal(46133, result);
@@ -51,7 +51,7 @@ namespace OpenThings.UnitTests
             var crc16Ccitt = new Crc16Ccitt(89);
 
             // Act
-            var result = crc16Ccitt.ComputeChecksumBytes(new List<byte>() { 0x55, 0x66, 0xAA });
+            var result = crc16Ccitt.ComputeChecksumBytes([0x55, 0x66, 0xAA]);
 
             // Assert
             Assert.Equal(new List<byte>() { 0x35, 0xB4 }, result);

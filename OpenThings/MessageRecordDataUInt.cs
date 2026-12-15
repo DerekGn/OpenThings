@@ -48,10 +48,7 @@ namespace OpenThings
         /// <param name="bytes">The bytes to decode</param>
         public MessageRecordDataUInt(List<byte> bytes) : base(RecordType.UnsignedX0)
         {
-            if (bytes is null)
-            {
-                throw new ArgumentNullException(nameof(bytes));
-            }
+            ArgumentNullException.ThrowIfNull(bytes);
 
             Value = UnPackUInt(bytes);
         }
@@ -82,11 +79,10 @@ namespace OpenThings
 
         internal override IList<byte> EncodeValue()
         {
-            return BitConverter
+            return [.. BitConverter
                 .GetBytes(Value)
                 .Reverse()
-                .SkipWhile((v) => v == 0)
-                .ToList();
+                .SkipWhile((_) => _ == 0)];
         }
     }
 }

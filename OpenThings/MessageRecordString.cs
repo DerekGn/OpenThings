@@ -59,12 +59,9 @@ namespace OpenThings
         /// <param name="bytes">The bytes to decode</param>
         public MessageRecordDataString(List<byte> bytes) : base(RecordType.Chars)
         {
-            if (bytes is null)
-            {
-                throw new ArgumentNullException(nameof(bytes));
-            }
+            ArgumentNullException.ThrowIfNull(bytes);
 
-            Value = Encoding.ASCII.GetString(bytes.ToArray());
+            Value = Encoding.ASCII.GetString([.. bytes]);
         }
 
         /// <summary>

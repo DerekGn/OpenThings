@@ -40,7 +40,7 @@ namespace OpenThings
 
         internal override IList<byte> EncodeValue()
         {
-            return new List<byte>();
+            return [];
         }
     }
 }

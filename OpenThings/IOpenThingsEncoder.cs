@@ -37,6 +37,7 @@ namespace OpenThings
         /// <param name="message">The message to encode</param>
         /// <returns>An <see cref="IList{T}"/> of the encoded message</returns>
         IList<byte> Encode(Message message);
+
         /// <summary>
         /// Encode an OpenThings message with linear shift encryption
         /// </summary>

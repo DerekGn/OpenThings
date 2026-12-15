@@ -1,26 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
-        <Nullable>enable</Nullable>
-        <IsPackable>false</IsPackable>
-
-        <SignAssembly>true</SignAssembly>
-
         <AssemblyOriginatorKeyFile>OpenThings.UnitTests.snk</AssemblyOriginatorKeyFile>
+        <IsPackable>false</IsPackable>
+        <Nullable>enable</Nullable>
+        <SignAssembly>true</SignAssembly>
+        <TargetFramework>net10.0</TargetFramework>
+        <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
-        <PackageReference Include="xunit" Version="2.*" />
-        <PackageReference Include="xunit.runner.visualstudio" Version="3.*">
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-            <PrivateAssets>all</PrivateAssets>
-        </PackageReference>
-        <PackageReference Include="coverlet.collector" Version="6.*">
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-            <PrivateAssets>all</PrivateAssets>
-        </PackageReference>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.*" />
+        <PackageReference Include="Moq" Version="4.*" />
+        <PackageReference Include="xunit.v3" Version="4.*" />
+        <PackageReference Include="coverlet.mtp" Version="10.1.1" />
+        <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+        <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
     </ItemGroup>
 
     <ItemGroup>

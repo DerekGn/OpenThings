@@ -61,17 +61,14 @@ namespace OpenThings
         /// <param name="recordType">The <see cref="RecordType"/></param>
         /// <param name="bytes">The bytes to decode</param>
         internal MessageRecordDataFloat(RecordType recordType,
-            List<byte> bytes) : base(recordType)
+                                        List<byte> bytes) : base(recordType)
         {
             if (!IsFloat(recordType))
             {
                 throw new ArgumentOutOfRangeException(nameof(recordType));
             }
 
-            if (bytes is null)
-            {
-                throw new ArgumentNullException(nameof(bytes));
-            }
+            ArgumentNullException.ThrowIfNull(bytes);
 
             uint unpacked = UnPackUInt(bytes);
 
@@ -87,12 +84,12 @@ namespace OpenThings
                 }
 
                 Value = (float)(s /
-                         Math.Pow(2, GetRecordTypeBits(recordType)));
+                         Math.Pow(2, GetEncodingBits(recordType)));
             }
             else
             {
                 Value = (float)(unpacked /
-                     Math.Pow(2, GetRecordTypeBits(recordType)));
+                     Math.Pow(2, GetEncodingBits(recordType)));
             }
         }
 
@@ -120,14 +117,17 @@ namespace OpenThings
                 case RecordType.UnsignedX24:
                     result = true;
                     break;
+
                 case RecordType.SignedX8:
                 case RecordType.SignedX16:
                 case RecordType.SignedX24:
                     result = true;
                     break;
+
                 case RecordType.Float:
                     result = true;
                     break;
+
                 default:
                     break;
             }
@@ -143,44 +143,30 @@ namespace OpenThings
 
             if (IsSignedFloat(RecordType))
             {
-                result = new List<byte>();
-
                 if (Value < 0)  // pack signed
                 {
-                    result = BitConverter
+                    result = [.. BitConverter
                         .GetBytes(encoded)
                         .Reverse()
-                        .SkipWhile((v) => v == 0xFF)
-                        .ToList();
+                        .SkipWhile((_) => _ == 0xFF)];
                 }
                 else  // pack unsigned
                 {
-                    result = BitConverter
+                    result = [.. BitConverter
                         .GetBytes(encoded)
                         .Reverse()
-                        .SkipWhile((v) => v == 0x00)
-                        .ToList();
+                        .SkipWhile((_) => _ == 0x00)];
                 }
             }
             else
             {
-                result = BitConverter
+                result = [.. BitConverter
                     .GetBytes(encoded)
                     .Reverse()
-                    .SkipWhile((v) => v == 0)
-                    .ToList();
+                    .SkipWhile((_) => _ == 0)];
             }
 
             return result;
-        }
-
-        private static bool IsSignedFloat(RecordType recordType)
-        {
-            return
-                recordType == RecordType.SignedX8 ||
-                recordType == RecordType.SignedX16 ||
-                recordType == RecordType.SignedX24 ||
-                recordType == RecordType.Float;
         }
 
         private static uint EncodeFloatToInt(RecordType recordType, float value)
@@ -188,7 +174,7 @@ namespace OpenThings
             double encode = value;
             encode *= Math.Pow(2, GetEncodingBits(recordType));
             encode = Math.Round(encode);
-            uint encoded = (uint)encode;
+            uint encoded = unchecked((uint)(int)encode);
             return encoded;
         }
 
@@ -201,24 +187,30 @@ namespace OpenThings
                 case RecordType.UnsignedX4:
                     result = 4;
                     break;
+
                 case RecordType.UnsignedX8:
                 case RecordType.SignedX8:
                     result = 8;
                     break;
+
                 case RecordType.UnsignedX12:
                     result = 12;
                     break;
+
                 case RecordType.UnsignedX16:
                 case RecordType.SignedX16:
                     result = 16;
                     break;
+
                 case RecordType.UnsignedX20:
                     result = 20;
                     break;
+
                 case RecordType.UnsignedX24:
                 case RecordType.SignedX24:
                     result = 24;
                     break;
+
                 default:
                     break;
             }
@@ -234,38 +226,13 @@ namespace OpenThings
                 recordType == RecordType.SignedX24;
         }
 
-        private static uint GetRecordTypeBits(RecordType recordType)
+        private static bool IsSignedFloat(RecordType recordType)
         {
-            uint result = 0;
-
-            switch (recordType)
-            {
-                case RecordType.UnsignedX4:
-                    result = 4;
-                    break;
-                case RecordType.UnsignedX8:
-                case RecordType.SignedX8:
-                    result = 8;
-                    break;
-                case RecordType.UnsignedX12:
-                    result = 12;
-                    break;
-                case RecordType.UnsignedX16:
-                case RecordType.SignedX16:
-                    result = 16;
-                    break;
-                case RecordType.UnsignedX20:
-                    result = 20;
-                    break;
-                case RecordType.UnsignedX24:
-                case RecordType.SignedX24:
-                    result = 24;
-                    break;
-                default:
-                    break;
-            }
-
-            return result;
+            return
+                recordType == RecordType.SignedX8 ||
+                recordType == RecordType.SignedX16 ||
+                recordType == RecordType.SignedX24 ||
+                recordType == RecordType.Float;
         }
     }
 }

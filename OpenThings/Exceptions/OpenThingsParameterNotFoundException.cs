@@ -23,23 +23,17 @@
 */
 
 using System;
-using System.Runtime.Serialization;
 
 namespace OpenThings.Exceptions
 {
-    [Serializable]
-    internal class OpenThingsParameterNotFoundException : Exception
+    /// <summary>
+    /// An <see cref="Exception"/> that is throw if an error occurs processing openthings messages
+    /// </summary>
+    /// <remarks>
+    /// Initializes a new instance of the <see cref="OpenThingsParameterNotFoundException"/> class with a specified error
+    /// </remarks>
+    /// <param name="identifier">The parameter identifier</param>
+    public class OpenThingsParameterNotFoundException(int identifier) : Exception($"Parameter with Identifier: [0x{identifier:X2}] not found")
     {
-        public OpenThingsParameterNotFoundException()
-        {
-        }
-
-        public OpenThingsParameterNotFoundException(string message) : base(message)
-        {
-        }
-
-        public OpenThingsParameterNotFoundException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
     }
 }

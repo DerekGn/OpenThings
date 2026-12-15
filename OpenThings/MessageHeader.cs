@@ -98,8 +98,7 @@ namespace OpenThings
 
         internal void SetSensorId(List<byte> sensorId)
         {
-            if (sensorId == null)
-                throw new ArgumentNullException(nameof(sensorId));
+            ArgumentNullException.ThrowIfNull(sensorId);
 
             if (sensorId.Count < 3)
                 throw new ArgumentOutOfRangeException(nameof(sensorId));

@@ -23,23 +23,17 @@
 */
 
 using System;
-using System.Runtime.Serialization;
 
 namespace OpenThings.Exceptions
 {
-    [Serializable]
-    internal class OpenThingsParameterExistsException : Exception
+    /// <summary>
+    /// An <see cref="Exception"/> that is throw if a parameter exists with the same identifier
+    /// </summary>
+    /// <remarks>
+    /// Initializes a new instance of the <see cref="OpenThingsParameterNotFoundException"/> class with a specified error
+    /// </remarks>
+    /// <param name="identifier">The parameter identifier</param>
+    public class OpenThingsParameterExistsException(int identifier) : Exception($"Parameter with Identifier: [0x{identifier:X2}] exists")
     {
-        public OpenThingsParameterExistsException()
-        {
-        }
-
-        public OpenThingsParameterExistsException(string message) : base(message)
-        {
-        }
-
-        public OpenThingsParameterExistsException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
     }
 }
