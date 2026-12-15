@@ -27,7 +27,7 @@ namespace OpenThings
     /// <summary>
     /// The OpenThings parameter identifiers
     /// </summary>
-    public class ParameterIdentifiers
+    public static class ParameterIdentifiers
     {
         /// <summary>
         /// Air pressure

@@ -55,12 +55,10 @@ namespace OpenThings
         {
             var encoded = EncodeValue();
 
-            List<byte> bytes = new List<byte>
-            {
-                (byte)(((byte)RecordType << 4) | (byte)encoded.Count)
-            };
-
-            bytes.AddRange(encoded);
+            List<byte> bytes =
+            [
+                (byte)(((byte)RecordType << 4) | (byte)encoded.Count), .. encoded
+            ];
 
             return bytes;
         }

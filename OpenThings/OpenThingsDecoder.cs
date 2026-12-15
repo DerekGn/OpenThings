@@ -53,7 +53,7 @@ namespace OpenThings
         /// <returns>A decode <see cref="Message"/></returns>
         public Message Decode(IList<byte> payload, IList<PidMap> pidMaps)
         {
-            Crc16Ccitt crc16Ccitt = new Crc16Ccitt(0);
+            Crc16Ccitt crc16Ccitt = new(0);
 
             if (payload == null || payload.Count == 0)
             {
@@ -75,7 +75,7 @@ namespace OpenThings
                 throw new OpenThingsException($"Invalid OpenThings Header length [{payload[0]}] Buffer Length: [{payload.Count}]");
             }
 
-            var pip = BitConverter.ToUInt16(payload.Skip(3).Take(2).Reverse().ToArray(), 0);
+            var pip = BitConverter.ToUInt16([.. payload.Skip(3).Take(2).Reverse()], 0);
 
             var header = new MessageHeader(payload[1], payload[2], pip, 0x0);
 
@@ -88,15 +88,15 @@ namespace OpenThings
                 
                 body = Decrypt(body, pidMap.Pid, header.Pip);
 
-                header.SetSensorId(body.Take(3).ToList());
+                header.SetSensorId([.. body.Take(3)]);
             }
             else
             {
-                header.SetSensorId(body.Take(3).ToList());
+                header.SetSensorId([.. body.Take(3)]);
             }
 
             ushort crcActual = (ushort)((body.Skip(body.Count - 2).First() << 8) + body.Skip(body.Count - 1).First());
-            ushort crcExpected = crc16Ccitt.ComputeChecksum(body.Take(body.Count - 2).ToArray());
+            ushort crcExpected = crc16Ccitt.ComputeChecksum([.. body.Take(body.Count - 2)]);
 
             if (crcActual != crcExpected)
             {
@@ -105,7 +105,7 @@ namespace OpenThings
 
             var message = new Message(header);
 
-            ParseMessageRecords(message, body.Skip(3).Take(body.Count - 6).ToList());
+            ParseMessageRecords(message, [.. body.Skip(3).Take(body.Count - 6)]);
 
             return message;
         }
@@ -122,7 +122,7 @@ namespace OpenThings
 
                 var length = (recordBytes[i + 1] & 0x0F);
 
-                message.Records.Add(new MessageRecord(parameter, MapMessageRecordData(recordType, recordBytes.Skip(i + 2).Take(length).ToList())));
+                message.Records.Add(new MessageRecord(parameter, MapMessageRecordData(recordType, [.. recordBytes.Skip(i + 2).Take(length)])));
 
                 i += length + 2;
             }
@@ -154,7 +154,7 @@ namespace OpenThings
 
         private static List<byte> Decrypt(IList<byte> payload, byte encyptionId, ushort pip)
         {
-            List<byte> decrypted = new List<byte>();
+            List<byte> decrypted = [];
 
             Seed(encyptionId, pip);
 

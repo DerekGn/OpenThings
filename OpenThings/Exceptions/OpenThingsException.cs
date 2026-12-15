@@ -23,38 +23,17 @@
 */
 
 using System;
-using System.Runtime.Serialization;
 
 namespace OpenThings.Exceptions
 {
     /// <summary>
-    /// An <see cref="Exception"/> that is throw if an error occurs processing openthing messages
+    /// An <see cref="Exception"/> that is throw if an error occurs processing openthings messages
     /// </summary>
-    [Serializable]
-    public class OpenThingsException : Exception
+    /// <remarks>
+    /// Initializes a new instance of the <see cref="OpenThingsException"/> class with a specified error
+    /// </remarks>
+    /// <param name="message"></param>
+    public class OpenThingsException(string message) : Exception(message)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OpenThingsException"/> class
-        /// </summary>
-        public OpenThingsException()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OpenThingsException"/> class with a specified error
-        /// </summary>
-        /// <param name="message"></param>
-        public OpenThingsException(string message) : base(message)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OpenThingsException"/> class with a specified error message and a reference to the inner exception that is the cause of this exception.
-        /// </summary>
-        /// <param name="message">The error message that explains the reason for the exception.</param>
-        /// <param name="innerException">The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.</param>
-        public OpenThingsException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
     }
 }

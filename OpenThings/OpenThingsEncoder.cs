@@ -41,10 +41,10 @@ namespace OpenThings
         /// <returns>A <see cref="IList{T}"/> of the encoded OpentThings message bytes</returns>
         public IList<byte> Encode(Message message)
         {
-            Crc16Ccitt crc16Ccitt = new Crc16Ccitt(0);
+            Crc16Ccitt crc16Ccitt = new(0);
 
-            List<byte> encoded = new List<byte>
-            {
+            List<byte> encoded =
+            [
                 0, // Length
                 message.Header.ManufacturerId,
                 message.Header.ProductId,
@@ -53,7 +53,7 @@ namespace OpenThings
                 (byte) (message.Header.SensorId >> 16),
                 (byte) ((message.Header.SensorId & 0xFF00) >> 8),
                 (byte) (message.Header.SensorId & 0xFF)
-            };
+            ];
 
             foreach (var record in message.Records)
             {
@@ -63,7 +63,7 @@ namespace OpenThings
 
             encoded.Add(0);
 
-            var crcBytes = crc16Ccitt.ComputeChecksumBytes(encoded.Skip(5).ToArray());
+            var crcBytes = crc16Ccitt.ComputeChecksumBytes([.. encoded.Skip(5)]);
 
             encoded.AddRange(crcBytes.Reverse());
 

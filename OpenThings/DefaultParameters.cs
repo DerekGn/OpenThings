@@ -33,8 +33,8 @@ namespace OpenThings
     /// </summary>
     public class DefaultParameters : IParameters
     {
-        private readonly List<Parameter> _parameterList = new List<Parameter>()
-        {
+        private readonly List<Parameter> _parameterList =
+        [
             new Parameter(ParameterIdentifiers.AirPressure, nameof(ParameterIdentifiers.AirPressure), "mbar" ),
             new Parameter(ParameterIdentifiers.Alarm, nameof(ParameterIdentifiers.Alarm), string.Empty),
             new Parameter(ParameterIdentifiers.ApparentPower, nameof(ParameterIdentifiers.ApparentPower), "VA"),
@@ -87,7 +87,7 @@ namespace OpenThings
             new Parameter(ParameterIdentifiers.JoinCommand, nameof(ParameterIdentifiers.JoinCommand), string.Empty),
             new Parameter(ParameterIdentifiers.IdentifyCommand, nameof(ParameterIdentifiers.IdentifyCommand), string.Empty),
             new Parameter(ParameterIdentifiers.ReportPeriodCommand, nameof(ParameterIdentifiers.ReportPeriodCommand), string.Empty)
-        };
+        ];
 
         /// <summary>
         /// Instantiate instance of <see cref="DefaultParameters"/>
@@ -102,7 +102,7 @@ namespace OpenThings
         {
             if (_parameterList.Any(_ => _.Identifier == item.Identifier))
             {
-                throw new OpenThingsParameterExistsException($"Parameter with Identifier: [0x{item.Identifier:X2}] exists");
+                throw new OpenThingsParameterExistsException(item.Identifier);
             }
             
             _parameterList.Add(item);
@@ -113,9 +113,7 @@ namespace OpenThings
         {
             var parameter = _parameterList.FirstOrDefault(_ => _.Identifier == identifier);
 
-            return parameter == null
-                ? throw new OpenThingsParameterNotFoundException($"Parameter with Identifier: [0x{identifier:X2}] not found")
-                : parameter;
+            return parameter ?? throw new OpenThingsParameterNotFoundException(identifier);
         }
     }
 }

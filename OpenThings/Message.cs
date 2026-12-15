@@ -41,7 +41,7 @@ namespace OpenThings
         {
             Header = messageHeader ?? throw new ArgumentNullException(nameof(messageHeader));
 
-            Records = new List<MessageRecord>();
+            Records = [];
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace OpenThings
         /// <returns>A string representation of the message</returns>
         public override string ToString()
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
 
             sb.AppendLine("Header->");
             sb.AppendLine(Header.ToString());

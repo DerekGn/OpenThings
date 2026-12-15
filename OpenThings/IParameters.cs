@@ -23,7 +23,6 @@
 */
 
 using OpenThings.Exceptions;
-using System;
 
 namespace OpenThings
 {
